@@ -63,17 +63,27 @@ def get_product_by_id(product_id: int):
 def update_product(product_id: int, update_data: ProductUpdate):
     for product in products:
         if product["id"] == product_id:
-            product.update(update_data.model_dump(exclude_unset=True))
+            product.update(update_data.model_dump())
             return {"message": "Product updated", "product": product}
     raise HTTPException(status_code=404, detail="Product not found")
 
 
 
-# Delete a product by id
+# # Delete a product by id
+# @app.delete("/products/{product_id}")
+# def delete_product(product_id: int):
+#     for index, product in enumerate(products):
+#         if product["id"] == product_id:
+#             del products[index]
+#             return {"message": f"Product {product_id} deleted successfully"}
+#     raise HTTPException(status_code=404, detail="Product not found")
+
+
+
 @app.delete("/products/{product_id}")
 def delete_product(product_id: int):
-    for index, product in enumerate(products):
+    for product in products:
         if product["id"] == product_id:
-            del products[index]
+            products.remove(product)   
             return {"message": f"Product {product_id} deleted successfully"}
     raise HTTPException(status_code=404, detail="Product not found")
